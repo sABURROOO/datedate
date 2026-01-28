@@ -1,0 +1,173 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>" კინოს პირად სესიაზე"</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bgGlow"></div>
+    <div id="heartsLayer" class="heartsLayer"></div>
+    <div class="bgGrain"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- START -->
+    <section id="screenStart" class="screen is-active">
+      <div class="card center">
+        <div class="brandLine"></div>
+        <h1 class="h1">მოგესალმებით, თქვენ მოხვდით მოკ.მეტ. ფილმის პირად სესიაზე</h1>
+        <p class="p">დააჭირე „დაწყება“ და ჯერ ვერიფიკაცია გაიარე.</p>
+        <button id="startBtn" class="btn btnPrimary" type="button">დაწყება</button>
+        <div class="note">საუკეთესოა ლეპტოპზე/კომპიუტერზე.</div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="screenGame" class="screen">
+      <div class="gameWrap">
+        <div class="card">
+          <div class="kicker">გახსნა</div>
+          <h2 class="h2">გამოიცანი საიდუმლო ფრაზა</h2>
+          <p class="p">ჩაწერე ფრაზა, რომ პირად სესიაზე დაიშვა.</p>
+
+          <div class="maskBlock">
+            <div class="maskLabel">დამალული ფრაზა</div>
+            <div id="maskedPhrase" class="maskedPhrase">••••••• ••••• ••••••</div>
+          </div>
+
+          <div class="row">
+            <input id="secretInput" class="input" type="text" placeholder="აქ ჩაწერე..." autocomplete="off" />
+            <button id="guessBtn" class="btn btnSoft" type="button">შემოწმება</button>
+          </div>
+
+          <div class="row rowBetween">
+            <div class="hintMeta">
+              <span class="muted">მინიშნებები:</span>
+              <span id="hintCount" class="strong">0/4</span>
+            </div>
+            <button id="hintBtn" class="btn btnSoft" type="button">მინიშნება</button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+          <div class="divider"></div>
+
+          <div class="row rowBetween">
+            <div>
+              <div class="tinyTitle">სესია</div>
+              <div id="unlockStatus" class="status">დაკეტილია</div>
+            </div>
+            <button id="playBtn" class="btn btnPrimary" type="button" disabled>სესიაზე დასწრება</button>
+          </div>
+        </div>
+
+        <div class="card side">
+          <div class="sideTitle">ინსტრუქცია</div>
+          <div class="sideLine"></div>
+          <p class="p">გამოიცანი წინადადება რომელიც მოცემულია. შეგიძლია გამოიყენო მინიშნებები (მეოთხე მინიშნება ავტომატურად წერს წინადადებას, რა თქმა უნდა, არ დაგჭირდება თუ ბოთე არ ხარ).</p>
+          <p class="p">გამოსაცნობად გამოიყენე ქართული ასოები. თუ გამოიცნობ სესიაზე დაიშვები. წარმატებები!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="screenVideo" class="screen">
+      <div class="videoStage">
+
+        <div class="cinemaScreen" aria-label="კინო ეკრანი">
+          <div class="screenBezel" aria-hidden="true"></div>
+
+          <div class="screenInner">
+            <video id="video" class="videoEl" playsinline>
+              <source src="valentine.mp4" type="video/mp4">
+            </video>
+
+            <div class="screenVignette" aria-hidden="true"></div>
+            <div class="screenReflection" aria-hidden="true"></div>
+
+            <!-- CHOICE OVERLAY -->
+            <div id="overlay" class="choiceOverlay" aria-hidden="true">
+              <div class="choiceBackdrop"></div>
+
+              <div class="choiceModal" role="dialog" aria-modal="true" aria-label="არჩევანი">
+                <div class="choiceHeader">
+                  <div class="choiceKicker">აირჩიე შენი პასუხი სესიის დასასრულებლად</div>
+                  <div class="choiceTitle">კი ან არა</div>
+                  <div class="choiceSub">შენი პასუხი (თუ სწორად გამოიცანი) დაასრულებს სესიას.</div>
+                </div>
+
+                <div class="choiceGrid">
+                  <div class="choiceSlot">
+                    <button id="yesBtn" class="choiceBtn choiceBtnYes" type="button">
+                      <span class="choiceBtnIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                      <span class="choiceBtnText">
+                        <span class="choiceBtnLabel">დიახ</span>
+                        <span class="choiceBtnHint">სხვა რა უნდა ავირჩიო</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div id="noSlot" class="choiceSlot">
+                    <button id="noBtn" class="choiceBtn choiceBtnNo" type="button">
+                      <span class="choiceBtnIcon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none">
+                          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="choiceBtnText">
+                        <span class="choiceBtnLabel">არა</span>
+                        <span class="choiceBtnHint">ვერ მოგართვი! რა გგონია მიდი აბა დააჭირე.</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- FINAL -->
+            <div id="finalOverlay" class="finalOverlay" aria-hidden="true">
+              <div class="finalCard">
+                <div class="finalTitle">სესია წარმატებით დასრულდა. შენ გახდი საბუროს ვალენტინი. მადლობა, რომ სწორი არჩევანი გააკეთე!</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CURTAINS -->
+        <div id="curtains" class="curtains" aria-hidden="true">
+          <div class="curtain left"></div>
+          <div class="curtain right"></div>
+          <div class="curtainTop"></div>
+          <div class="curtainBottom"></div>
+          <div class="screenGlow"></div>
+        </div>
+
+        <!-- BALLOONS -->
+        <div id="balloons" class="balloons" aria-hidden="true"></div>
+        <audio id="music" src="celebrate.mp3" preload="auto"></audio>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
